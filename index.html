@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#090b0d" />
+  <title>Business Directory Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="ambient"></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">BD</div><div><strong>Business Desk</strong><small>Directory Manager</small></div></div>
+    <div class="search-mini"><span>⌕</span><input id="sidebarSearch" placeholder="Search…"><kbd>⌘ K</kbd></div>
+    <nav>
+      <p>WORKSPACE</p>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span>Overview</button>
+      <button class="nav-item" data-view="directory"><span>☷</span>Directory</button>
+      <button class="nav-item" data-view="favorites"><span>★</span>Favorites <b id="favCount">0</b></button>
+      <p>TOOLS</p>
+      <button class="nav-item" id="exportCsv"><span>⇩</span>Export CSV</button>
+      <a class="nav-item" href="businesses.xlsx" download><span>▧</span>Download Excel</a>
+    </nav>
+    <div class="sidebar-footer"><div class="status-dot"></div><div><strong>Offline-ready</strong><small>Data stored locally</small></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div><span class="crumb">Dashboard</span><span> / </span><strong id="pageTitle">Overview</strong></div><div class="top-actions"><button id="themeToggle" title="Toggle theme">◐</button><button id="refreshBtn" title="Reset filters">↻</button><div class="avatar">BD</div></div></header>
+
+    <section id="dashboardView" class="view active">
+      <div class="view-heading"><div><h1>Overview</h1><p>Your business directory at a glance.</p></div><button class="primary" id="openDirectory">Open directory</button></div>
+      <div class="kpi-grid">
+        <article class="kpi"><span>Total records</span><strong id="totalRecords">0</strong><small>All businesses</small></article>
+        <article class="kpi"><span>With phone</span><strong id="phoneCount">0</strong><small id="phonePct">0% coverage</small></article>
+        <article class="kpi"><span>With website</span><strong id="websiteCount">0</strong><small id="webPct">0% coverage</small></article>
+        <article class="kpi"><span>Information score</span><strong id="avgScore">0%</strong><small>Average completeness</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h2>Data completeness</h2><p>Coverage by information field</p></div></div><div id="coverageChart" class="bars"></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Top business types</h2><p>Largest categories</p></div></div><div id="typeList" class="rank-list"></div></article>
+        <article class="panel wide"><div class="panel-head"><div><h2>Most complete records</h2><p>Businesses with the most information</p></div><button class="text-btn" id="viewAll">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>District</th><th>Contact</th><th>Score</th></tr></thead><tbody id="topRecords"></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section id="directoryView" class="view">
+      <div class="view-heading"><div><h1>Business Directory</h1><p>Search, filter, sort and open any record.</p></div><div class="heading-actions"><button id="clearFilters">Clear filters</button><button class="primary" id="exportVisible">Export visible</button></div></div>
+      <div class="filters panel">
+        <div class="main-search"><span>⌕</span><input id="searchInput" placeholder="Search name, owner, phone, type, district…"></div>
+        <select id="typeFilter"><option value="">All types</option></select>
+        <select id="districtFilter"><option value="">All districts</option></select>
+        <select id="completenessFilter"><option value="">All records</option><option value="high">75–100% complete</option><option value="medium">50–74% complete</option><option value="low">Below 50%</option></select>
+        <select id="sortSelect"><option value="complete">Most information</option><option value="name">Name A–Z</option><option value="type">Type A–Z</option><option value="district">District A–Z</option></select>
+      </div>
+      <div class="result-line"><span id="resultCount">0 records</span><div class="view-switch"><button class="active" data-mode="table">☷</button><button data-mode="cards">▦</button></div></div>
+      <div id="tableMode" class="panel table-wrap directory-table"><table><thead><tr><th></th><th>Name</th><th>Type / Subtype</th><th>District</th><th>Phone</th><th>Owner</th><th>Website</th><th>Score</th></tr></thead><tbody id="directoryRows"></tbody></table><div class="pagination" id="pagination"></div></div>
+      <div id="cardMode" class="card-grid hidden"></div>
+    </section>
+
+    <section id="favoritesView" class="view">
+      <div class="view-heading"><div><h1>Favorites</h1><p>Your saved businesses are kept in this browser.</p></div></div>
+      <div id="favoritesGrid" class="card-grid"></div>
+      <div id="emptyFavorites" class="empty hidden"><span>☆</span><h2>No favorites yet</h2><p>Use the star beside any business to save it here.</p></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
